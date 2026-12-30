@@ -1,103 +1,220 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CareGuide - Smart Healthcare Assistant</title>
+
+<title>CareGuide | Smart Healthcare Assistant</title>
 
 <style>
+:root {
+  --primary: #087f8c;
+  --dark: #075663;
+  --light: #eff8f8;
+  --white: #ffffff;
+  --text: #203a40;
+  --muted: #657b80;
+}
+
 * {
   box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f0f7f7;
-  color: #183333;
+  background: var(--light);
+  color: var(--text);
+  line-height: 1.6;
 }
 
 header {
-  background: #087f8c;
+  background: linear-gradient(135deg, #087f8c, #064d68);
   color: white;
-  padding: 25px 15px;
+  padding: 55px 20px;
   text-align: center;
 }
 
 header h1 {
+  font-size: clamp(35px, 7vw, 55px);
   margin: 0;
-  font-size: 27px;
+}
+
+header p {
+  font-size: 18px;
+  margin-bottom: 8px;
 }
 
 nav {
-  background: #075e69;
-  padding: 14px;
-  text-align: center;
+  background: var(--dark);
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 nav a {
   color: white;
   text-decoration: none;
-  margin: 8px;
   font-weight: bold;
 }
 
-.container {
-  max-width: 900px;
-  margin: auto;
-  padding: 20px;
+nav a:hover {
+  color: #a9eeee;
 }
 
-.welcome {
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+.hero {
   background: white;
-  padding: 25px;
-  border-radius: 15px;
-  margin-top: 20px;
+  border-radius: 18px;
+  padding: 35px 20px;
   text-align: center;
+  margin: 15px 0 35px;
+  box-shadow: 0 5px 20px #153b3b10;
+}
+
+.hero h2 {
+  font-size: 30px;
 }
 
 h2 {
-  color: #087f8c;
+  color: var(--primary);
+  margin-top: 35px;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
-  margin-top: 20px;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
 }
 
 .card {
   background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px #00000010;
+  border-radius: 15px;
+  padding: 23px;
+  box-shadow: 0 4px 15px #153b3b0c;
+}
+
+.card h3 {
+  color: var(--dark);
+}
+
+.icon {
+  font-size: 35px;
 }
 
 button {
-  background: #087f8c;
+  background: var(--primary);
   color: white;
-  padding: 12px 18px;
   border: none;
+  padding: 12px 20px;
   border-radius: 8px;
-  cursor: pointer;
   font-size: 15px;
+  cursor: pointer;
+  margin-top: 8px;
 }
 
-input, textarea {
+button:hover {
+  background: var(--dark);
+}
+
+input, textarea, select {
+  display: block;
   width: 100%;
-  padding: 12px;
+  padding: 13px;
+  margin: 10px 0 18px;
+  border: 1px solid #ccdada;
+  border-radius: 8px;
+  font: inherit;
+  background: white;
+}
+
+label {
+  font-weight: bold;
+}
+
+.chat-box {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.messages {
+  min-height: 180px;
+  max-height: 350px;
+  overflow-y: auto;
+  background: #f2f8f8;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.message {
+  padding: 11px 14px;
   margin: 10px 0;
-  border: 1px solid #ccc;
-  border-radius: 7px;
+  border-radius: 10px;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+}
+
+.bot {
+  background: #dcefee;
+  margin-right: auto;
+}
+
+.user {
+  background: #087f8c;
+  color: white;
+  margin-left: auto;
+}
+
+.notice {
+  background: #fff5db;
+  border-left: 4px solid #d69b25;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 18px 0;
+}
+
+.section {
+  padding-top: 15px;
+  scroll-margin-top: 65px;
 }
 
 footer {
-  background: #075e69;
+  background: #075663;
   color: white;
-  padding: 20px;
   text-align: center;
-  margin-top: 30px;
+  padding: 28px 15px;
+  margin-top: 35px;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media(max-width: 500px) {
+  nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .hero {
+    padding: 25px 15px;
+  }
 }
 </style>
 </head>
@@ -113,113 +230,455 @@ footer {
 <nav>
   <a href="#home">Home</a>
   <a href="#services">Services</a>
-  <a href="#health">Health Tips</a>
-  <a href="#contact">Contact</a>
+  <a href="#chatbot">Chatbot</a>
+  <a href="#health">Health Info</a>
+  <a href="#appointment">Appointments</a>
+  <a href="#tips">Health Tips</a>
 </nav>
 
-<div class="container">
+<main class="container">
 
-<section class="welcome" id="home">
+<!-- HOME -->
+
+<section class="hero section" id="home">
   <h2>Welcome to CareGuide!</h2>
+
   <p>
     Your digital healthcare information companion.
-    Explore health education, healthy habits and
-    useful information for preparing for medical visits.
+    Explore general health education, healthy habits
+    and information to help prepare for medical visits.
   </p>
+
+  <a href="#services">
+    <button>Explore Our Services</button>
+  </a>
 </section>
 
-<section id="services">
+<!-- SERVICES -->
+
+<section class="section" id="services">
   <h2>Our Services</h2>
 
   <div class="grid">
 
     <div class="card">
-      <h3>🩺 Health Education</h3>
-      <p>Learn about common health conditions and preventive care.</p>
+      <div class="icon">🩺</div>
+      <h3>Health Education</h3>
+      <p>
+        Learn about common health topics
+        and preventive healthcare.
+      </p>
     </div>
 
     <div class="card">
-      <h3>💊 Medication Awareness</h3>
-      <p>Learn why medicines should be taken only as directed by a healthcare professional.</p>
+      <div class="icon">🤖</div>
+      <h3>Healthcare Chatbot</h3>
+      <p>
+        Explore general health information
+        through our interactive demo.
+      </p>
     </div>
 
     <div class="card">
-      <h3>📅 Appointment Preparation</h3>
-      <p>Organize questions and information before visiting a doctor.</p>
+      <div class="icon">📅</div>
+      <h3>Appointment Preparation</h3>
+      <p>
+        Organize questions before visiting
+        a healthcare professional.
+      </p>
     </div>
 
     <div class="card">
-      <h3>❤️ Healthy Lifestyle</h3>
-      <p>Explore information about sleep, hydration, nutrition and physical activity.</p>
+      <div class="icon">❤️</div>
+      <h3>Healthy Lifestyle</h3>
+      <p>
+        Learn about sleep, hydration,
+        nutrition and everyday wellbeing.
+      </p>
     </div>
 
   </div>
 </section>
 
-<section id="health">
-  <h2>Daily Health Tips</h2>
+<!-- CHATBOT -->
 
-  <div class="card">
-    <ul>
-      <li>Maintain a regular sleep schedule.</li>
-      <li>Drink water regularly.</li>
-      <li>Choose a variety of nutritious foods.</li>
-      <li>Stay physically active in ways that feel comfortable.</li>
-      <li>Attend recommended medical checkups.</li>
-    </ul>
+<section class="section" id="chatbot">
+  <h2>CareGuide Health Chatbot</h2>
+
+  <div class="chat-box">
+
+    <p>
+      Welcome! Ask a general health education question.
+    </p>
+
+    <div class="messages" id="messages"
+         aria-live="polite">
+      <div class="message bot">
+        Hello! Welcome to CareGuide.
+        I can share general health education information.
+        What would you like to learn about?
+      </div>
+    </div>
+
+    <label for="chatInput">Your question</label>
+
+    <input
+      id="chatInput"
+      type="text"
+      placeholder="Example: Why is sleep important?"
+    >
+
+    <button onclick="sendMessage()">Send Message</button>
+
+    <button onclick="clearChat()"
+      style="background:#657b80">
+      Clear Chat
+    </button>
+
+    <p class="small">
+      This is a basic educational chatbot demonstration,
+      not a live AI medical assistant.
+    </p>
+
+  </div>
+
+  <div class="notice">
+    For personal medical concerns, contact a qualified
+    healthcare professional. The chatbot cannot diagnose
+    conditions or recommend medicines.
   </div>
 </section>
 
-<section>
-  <h2>Prepare for a Doctor Visit</h2>
+<!-- HEALTH INFORMATION -->
+
+<section class="section" id="health">
+  <h2>Health Information Centre</h2>
+
+  <p>
+    Explore general information about common
+    health concerns.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>🌡️ Fever</h3>
+      <p>
+        Fever is an increase in body temperature
+        and can occur with infections and other conditions.
+      </p>
+      <p class="small">
+        Seek medical guidance if fever is persistent,
+        concerning or accompanied by other worrying symptoms.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>🤧 Common Cold</h3>
+      <p>
+        A common cold is a viral infection that
+        can cause a runny nose, sneezing and cough.
+      </p>
+      <p class="small">
+        Seek medical advice if symptoms are severe
+        or getting worse.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>🤕 Headache</h3>
+      <p>
+        Headaches can have different causes,
+        including illness, stress and lack of sleep.
+      </p>
+      <p class="small">
+        Sudden severe headache or headache with
+        neurological symptoms needs urgent assessment.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>😴 Sleep Health</h3>
+      <p>
+        Good sleep supports concentration,
+        learning and general wellbeing.
+      </p>
+      <p class="small">
+        Talk to a healthcare professional about
+        ongoing sleep difficulties.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="notice">
+    <strong>Emergency information:</strong>
+    For severe breathing difficulty, chest pain,
+    unconsciousness or other life-threatening symptoms,
+    seek emergency medical help immediately.
+    In India, call 112 for emergency assistance.
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+
+<section class="section" id="appointment">
+  <h2>Doctor Visit Preparation</h2>
 
   <div class="card">
-    <label>Your questions for the doctor:</label>
-    <textarea id="questions" rows="4"
+
+    <p>
+      Use this form to organize questions
+      for your next healthcare visit.
+    </p>
+
+    <label for="patientName">Name (optional)</label>
+    <input id="patientName"
+      placeholder="Enter your name">
+
+    <label for="visitReason">Visit topic</label>
+    <select id="visitReason">
+      <option value="">Choose a topic</option>
+      <option>General checkup</option>
+      <option>Health concern</option>
+      <option>Follow-up visit</option>
+      <option>Health education</option>
+    </select>
+
+    <label for="doctorQuestions">
+      Questions for the doctor
+    </label>
+
+    <textarea id="doctorQuestions" rows="5"
       placeholder="Write your questions here..."></textarea>
 
-    <button onclick="saveQuestions()">Save Questions</button>
+    <button onclick="prepareVisit()">
+      Prepare My Checklist
+    </button>
 
-    <p id="result"></p>
+    <div id="appointmentResult"
+      aria-live="polite"></div>
+
+  </div>
+
+  <p class="small">
+    This form prepares a checklist only.
+    It does not book a real medical appointment.
+    Avoid entering sensitive personal or medical details.
+  </p>
+</section>
+
+<!-- HEALTH TIPS -->
+
+<section class="section" id="tips">
+  <h2>Daily Health Tips</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">💧</div>
+      <h3>Stay Hydrated</h3>
+      <p>Drink water regularly throughout the day.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🥗</div>
+      <h3>Balanced Nutrition</h3>
+      <p>Enjoy a variety of nutritious foods.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌙</div>
+      <h3>Healthy Sleep</h3>
+      <p>Maintain a regular and comfortable sleep routine.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🚶</div>
+      <h3>Stay Active</h3>
+      <p>Include enjoyable physical activity in everyday life.</p>
+    </div>
+
   </div>
 </section>
 
-<section id="contact">
+<!-- ABOUT -->
+
+<section class="section" id="about">
   <h2>About CareGuide</h2>
+
   <div class="card">
     <p>
-      CareGuide is a healthcare information prototype
-      designed to make general health education easier
-      to understand and access.
+      CareGuide is a Smart Healthcare Assistant
+      educational prototype developed to make
+      general healthcare information accessible
+      and understandable.
     </p>
+
     <p>
-      This website does not diagnose conditions,
-      prescribe medicines or replace professional
-      medical advice.
+      Our goal is to support health awareness,
+      encourage informed conversations with
+      healthcare professionals and promote
+      healthy habits.
     </p>
   </div>
 </section>
 
-</div>
+</main>
 
 <footer>
-  <p>© 2026 CareGuide Smart Healthcare Assistant</p>
+  <h2 style="color:white">CareGuide</h2>
+
+  <p>Smart Healthcare Assistant</p>
+
   <p>Learn • Understand • Stay Informed</p>
+
+  <p class="small" style="color:#d5eeee">
+    Educational prototype. Not a medical
+    diagnosis or treatment service.
+  </p>
+
+  <p>© 2026 CareGuide. All rights reserved.</p>
 </footer>
 
 <script>
-function saveQuestions() {
-  const questions = document.getElementById("questions").value;
 
-  if (questions.trim() === "") {
-    document.getElementById("result").innerText =
-      "Please enter your questions first.";
+// EDUCATIONAL CHATBOT DEMO
+
+function sendMessage() {
+
+  const input = document.getElementById("chatInput");
+  const messages = document.getElementById("messages");
+
+  const question = input.value.trim();
+
+  if (!question) {
+    alert("Please enter a question.");
     return;
   }
 
-  document.getElementById("result").innerText =
-    "Your questions are ready for your doctor visit!";
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = question;
+
+  messages.appendChild(userMessage);
+
+  const q = question.toLowerCase();
+
+  let answer =
+    "I can share general health education, but I cannot provide a diagnosis. Please discuss personal health concerns with a qualified healthcare professional.";
+
+  if (q.includes("sleep")) {
+    answer =
+      "Sleep supports memory, learning, mood and general health. Maintaining a consistent sleep schedule and a comfortable sleeping environment can help.";
+  }
+
+  else if (q.includes("water") ||
+           q.includes("hydration")) {
+    answer =
+      "Water supports normal body functions. Hydration needs vary with age, activity, climate and health. Drink regularly throughout the day.";
+  }
+
+  else if (q.includes("fever")) {
+    answer =
+      "Fever is an increase in body temperature and can have different causes. Seek medical guidance if it is persistent, severe or concerning.";
+  }
+
+  else if (q.includes("cold") ||
+           q.includes("cough")) {
+    answer =
+      "Colds are commonly caused by viruses. Rest and appropriate hydration can support wellbeing. Seek professional advice if symptoms worsen or breathing becomes difficult.";
+  }
+
+  else if (q.includes("nutrition") ||
+           q.includes("food")) {
+    answer =
+      "A balanced eating pattern includes a variety of foods such as fruits, vegetables, grains and protein sources.";
+  }
+
+  else if (q.includes("exercise") ||
+           q.includes("activity")) {
+    answer =
+      "Regular, suitable physical activity supports general health. Choose activities appropriate to your abilities and health needs.";
+  }
+
+  else if (q.includes("headache")) {
+    answer =
+      "Headaches can have many causes. A sudden severe headache or headache with weakness, confusion or vision changes needs urgent medical assessment.";
+  }
+
+  else if (q.includes("emergency") ||
+           q.includes("chest pain") ||
+           q.includes("breathing")) {
+    answer =
+      "If someone has severe breathing difficulty, chest pain or another potentially life-threatening symptom, seek emergency assistance immediately. In India, call 112.";
+  }
+
+  const botMessage = document.createElement("div");
+  botMessage.className = "message bot";
+  botMessage.textContent = answer;
+
+  messages.appendChild(botMessage);
+
+  input.value = "";
+  messages.scrollTop = messages.scrollHeight;
 }
+
+document.getElementById("chatInput")
+  .addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      sendMessage();
+    }
+  });
+
+function clearChat() {
+
+  const messages = document.getElementById("messages");
+
+  messages.innerHTML =
+    '<div class="message bot">Hello! Welcome to CareGuide. What would you like to learn about?</div>';
+}
+
+// APPOINTMENT CHECKLIST
+
+function prepareVisit() {
+
+  const topic =
+    document.getElementById("visitReason").value;
+
+  const questions =
+    document.getElementById("doctorQuestions").value.trim();
+
+  const result =
+    document.getElementById("appointmentResult");
+
+  if (!topic || !questions) {
+    result.textContent =
+      "Please choose a visit topic and enter your questions.";
+    return;
+  }
+
+  result.innerHTML = "";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Your Doctor Visit Checklist";
+
+  const topicText = document.createElement("p");
+  topicText.textContent = "Visit topic: " + topic;
+
+  const questionText = document.createElement("p");
+  questionText.textContent = "Questions: " + questions;
+
+  const note = document.createElement("p");
+  note.textContent =
+    "Remember to discuss your concerns with your healthcare professional.";
+
+  result.appendChild(heading);
+  result.appendChild(topicText);
+  result.appendChild(questionText);
+  result.appendChild(note);
+}
+
 </script>
 
 </body>
